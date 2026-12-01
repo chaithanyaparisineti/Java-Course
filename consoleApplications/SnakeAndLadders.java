@@ -1,83 +1,57 @@
-
 package consoleApplications;
-
 import java.util.HashMap;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
-
 // SNAKE AND LADDER GAME
-
 public class SnakeAndLadders {
-
     public static void main(String[] args) {
-
         // Create players
         Player p1 = new Player("Ram");
         Player p2 = new Player("Zara");
-
         List<Player> playerlist = new ArrayList<>();
-
         playerlist.add(p1);
         playerlist.add(p2);
-
         // Start the game
         startGame(playerlist);
     }
-
     public static void startGame(List<Player> playerlist) {
-
         Scanner sc = new Scanner(System.in);
         Random ran = new Random();
-
         // LADDERS
         HashMap<Integer, Integer> ladder = new HashMap<>();
-
         ladder.put(5, 30);
         ladder.put(15, 40);
         ladder.put(23, 98);
         ladder.put(36, 70);
         ladder.put(50, 80);
-
         // SNAKES
         HashMap<Integer, Integer> snake = new HashMap<>();
-
         snake.put(99, 9);
         snake.put(90, 35);
         snake.put(78, 55);
         snake.put(66, 17);
         snake.put(72, 26);
-
         int currentIndex = 0;
-
         System.out.println("================================");
         System.out.println("     SNAKE AND LADDER GAME");
         System.out.println("================================");
         System.out.println("Game Started!");
-
         // GAME LOOP
         while (true) {
-
             Player player = playerlist.get(currentIndex);
-
             System.out.println("\nPlayer Turn: " + player.getName());
             System.out.println("Current Position: " + player.getPosition());
-
             System.out.println("Press ENTER to roll the dice!");
             sc.nextLine();
-
             // Roll dice
             int dice = ran.nextInt(6) + 1;
-
             System.out.println("Dice Value: " + dice);
-
             // Calculate new position
             int newPosition = player.getPosition() + dice;
-
             // Check position exceeds 100
             if (newPosition > 100) {
-
                 System.out.println(
                     "Position exceeds 100. Your turn is skipped!"
                 );

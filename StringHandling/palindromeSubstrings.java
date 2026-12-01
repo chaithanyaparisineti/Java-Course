@@ -1,7 +1,5 @@
 package StringHandling;
-
 public class palindromeSubstrings {
-
 	public static void main(String[] args) {
 		String str="malayalam";
 		System.out.println("palindromes");
@@ -13,7 +11,6 @@ public class palindromeSubstrings {
 				}
 			}
 		}
-
 	}
 	static boolean isPalindrome(String sub) {
 		int left=0;
