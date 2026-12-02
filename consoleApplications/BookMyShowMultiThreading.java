@@ -1,4 +1,7 @@
 package consoleApplications;
+
+import java.util.Scanner;
+
 class MovieBooking{
 	int AvailableSeats=10;
 	synchronized void BookingTickets(String name,int seats) {
@@ -35,17 +38,23 @@ class users extends Thread{
 	}	
 }
 public class BookMyShowMultiThreading {
-
 	public static void main(String[] args) {
-		System.out.println(" Welcome to BookMyShow...");
-		MovieBooking m1=new MovieBooking();
-		users u=new users(m1, "chaithanya", 6);
-		users u1=new users(m1, "ram", 4);
-		users u2=new users(m1, "ravi", 2);
-		
-		u.start();
-		u1.start();
-		u2.start();
+	    System.out.println("Welcome to BookMyShow...");
+	    Scanner sc = new Scanner(System.in);
+	    MovieBooking m1 = new MovieBooking();
+	    System.out.print("Enter number of users: ");
+	    int n = sc.nextInt();
+	    users[] u = new users[n];
+	    for (int i = 0; i < n; i++) {
+	        System.out.print("Enter user name: ");
+	        String name = sc.next();
+	        System.out.print("Enter number of tickets: ");
+	        int seats = sc.nextInt();
+	        u[i] = new users(m1, name, seats);
+	    }
+	    for (int i = 0; i < n; i++) {
+	        u[i].start();
+	    }
+	    sc.close();
 	}
-
 }
