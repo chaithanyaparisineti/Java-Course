@@ -1,9 +1,13 @@
 package Java8Features;
-
-public class DefaultMethods {
-
+interface Vehicle{
+	default void start() {
+		System.out.println("Vehicle Started");
+	}
+}
+public class DefaultMethods implements Vehicle{
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
+		DefaultMethods obj=new DefaultMethods();
+		obj.start();
 
 	}
 
