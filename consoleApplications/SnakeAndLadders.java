@@ -90,38 +90,27 @@ public class SnakeAndLadders {
                     player.setPosition(newPosition);
                 }
 
-                System.out.println(
-                    "Current Position: " + player.getPosition()
-                );
-
+                System.out.println("Current Position: " + player.getPosition());
+             
                 // Check winner
                 if (player.getPosition() == 100) {
 
                     System.out.println("\n================================");
-                    System.out.println(
-                        "Congratulations " + player.getName() + "!"
-                    );
+                    System.out.println("Congratulations " + player.getName() + "!");
                     System.out.println("YOU WON THE GAME!");
                     System.out.println("================================");
-
                     break;
                 }
             }
-
             // Extra turn when dice value is 6
             if (dice == 6) {
-
-                System.out.println(
-                    "\nYou rolled a 6! You can play again!"
-                );
-
+                System.out.println("\nYou rolled a 6! You can play again!");
                 continue;
             }
 
             // Move to next player
             currentIndex = (currentIndex + 1) % playerlist.size();
         }
-
         sc.close();
     }
 }
@@ -129,45 +118,32 @@ public class SnakeAndLadders {
 // PLAYER CLASS
 
 class Player {
-
     private String name;
     private int position;
-
     // Constructor
     public Player(String name) {
-
         this.name = name;
         this.position = 0;
     }
-
     // Get player name
     public String getName() {
-
         return name;
     }
-
     // Set player name
     public void setName(String name) {
-
         this.name = name;
     }
-
     // Get player position
     public int getPosition() {
-
         return position;
     }
-
     // Set player position
     public void setPosition(int position) {
-
         this.position = position;
     }
-
     // Display player details
     @Override
     public String toString() {
-
         return "Player [name=" + name +
                ", position=" + position + "]";
     }
