@@ -1,5 +1,4 @@
 package ExceptionHandling;
-
 import java.util.*;
 
 class InvalidAccountException extends Exception {
@@ -7,7 +6,6 @@ class InvalidAccountException extends Exception {
         super(message);
     }
 }
-
 class InsufficientBalanceException extends Exception {
     InsufficientBalanceException(String message) {
         super(message);
@@ -19,13 +17,10 @@ class InvalidAmountException extends Exception {
         super(message);
     }
 }
-
 class BankAccount {
-
     private int accountNumber;
     private String holderName;
     private double balance;
-
     private List<String> history = new ArrayList<>();
 
     BankAccount(int accountNumber, String holderName,
@@ -38,7 +33,6 @@ class BankAccount {
     public int getAccountNumber() {
         return accountNumber;
     }
-
     public double getBalance() {
         return balance;
     }
@@ -77,7 +71,6 @@ class BankAccount {
 
         history.add("Withdrawn: " + amount);
     }
-
     public void showHistory() {
         System.out.println("\nTransaction History:");
 
@@ -85,7 +78,6 @@ class BankAccount {
             System.out.println(transaction);
         }
     }
-
     public void printDetails() {
         System.out.println(
             accountNumber + " | " +
@@ -93,7 +85,6 @@ class BankAccount {
         );
     }
 }
-
 class Bank {
 
     private Map<Integer, BankAccount> accounts =
@@ -121,7 +112,6 @@ class Bank {
 
         return account;
     }
-
     public void transfer(int from, int to, double amount)
             throws InvalidAccountException,
                    InvalidAmountException,
@@ -155,7 +145,6 @@ class Bank {
         System.out.println("Transfer successful!");
     }
 }
-
 public class BankingSystem {
 
     public static void main(String[] args) {
