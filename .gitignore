@@ -1,1 +1,7 @@
-/target/
+target/
+build/
+*.class
+*.log
+.settings/
+.metadata/
+Servers/
